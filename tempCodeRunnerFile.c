@@ -2,8 +2,17 @@
 #include <stdlib.h>
 #include <time.h>
 #include <string.h>
+#include <math.h>
+
+#ifdef _WIN32
+#include <windows.h>
+#else
+#include <time.h>
+#endif
 
 #define MAX_ROUNDS 10
+#define GRID_W 40
+#define GRID_H 20
 
 struct Question {
     int a, b, op;
@@ -18,10 +27,107 @@ struct Score {
     char text[32];
 };
 
+/* ═══════════════════════════════════════════════════════════
+   3D ROTATING CUBE
+═══════════════════════════════════════════════════════════ */
+
+typedef struct { double x, y, z; } Vec3;
+
+static const Vec3 verts[8] = {
+    {-1,-1,-1}, {1,-1,-1}, {1,1,-1}, {-1,1,-1},
+    {-1,-1, 1}, {1,-1, 1}, {1,1, 1}, {-1,1, 1}
+};
+
+static const int edges[12][2] = {
+    {0,1},{1,2},{2,3},{3,0},
+    {4,5},{5,6},{6,7},{7,4},
+    {0,4},{1,5},{2,6},{3,7}
+};
+
+static void rotateY(Vec3 *v, double a) {
+    double c = cos(a), s = sin(a);
+    double x = v->x * c + v->z * s;
+    double z = -v->x * s + v->z * c;
+    v->x = x; v->z = z;
+}
+
+static void rotateX(Vec3 *v, double a) {
+    double c = cos(a), s = sin(a);
+    double y = v->y * c - v->z * s;
+    double z = v->y * s + v->z * c;
+    v->y = y; v->z = z;
+}
+
+static void drawFrame(double angle) {
+    int px[8], py[8];
+    for (int i = 0; i < 8; i++) {
+        Vec3 v = verts[i];
+        rotateY(&v, angle);
+        rotateX(&v, angle * 0.3);
+        double scale = 3.0 / (1.0 + v.z);
+        px[i] = (int)(GRID_W / 2 + v.x * scale * 5);
+        py[i] = (int)(GRID_H / 2 - v.y * scale * 5);
+    }
+
+    printf("\033[2J\033[H");
+
+    printf("  MATH RUSH COMPLETE!\n\n");
+    printf("  +");
+    for (int i = 0; i < GRID_W - 2; i++) printf("-");
+    printf("+\n");
+
+    char grid[GRID_H][GRID_W];
+    for (int r = 0; r < GRID_H; r++)
+        for (int c = 0; c < GRID_W; c++)
+            grid[r][c] = ' ';
+
+    for (int e = 0; e < 12; e++) {
+        int x0 = px[edges[e][0]], y0 = py[edges[e][0]];
+        int x1 = px[edges[e][1]], y1 = py[edges[e][1]];
+        int dx = abs(x1 - x0), dy = abs(y1 - y0);
+        int sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+        int err = dx - dy;
+        while (1) {
+            if (y0 >= 0 && y0 < GRID_H && x0 >= 0 && x0 < GRID_W)
+                grid[y0][x0] = (grid[y0][x0] == ' ') ? '*' : grid[y0][x0];
+            if (x0 == x1 && y0 == y1) break;
+            int e2 = 2 * err;
+            if (e2 > -dy) { err -= dy; x0 += sx; }
+            if (e2 <  dx) { err += dx; y0 += sy; }
+        }
+    }
+
+    for (int r = 0; r < GRID_H; r++) {
+        printf("  |");
+        for (int c = 0; c < GRID_W; c++) putchar(grid[r][c]);
+        printf("|\n");
+    }
+    printf("  +");
+    for (int i = 0; i < GRID_W - 2; i++) printf("-");
+    printf("+\n");
+}
+
+static void spinCube(void) {
+    printf("\n  Spinning cube... (press Ctrl+C to stop)\n");
+    for (double a = 0; a < 2 * M_PI * 3; a += 0.05) {
+        drawFrame(a);
+#ifdef _WIN32
+        Sleep(33);
+#else
+        struct timespec ts = {0, 33000000};
+        nanosleep(&ts, NULL);
+#endif
+    }
+    printf("\n  Bye!\n");
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GAME
+═══════════════════════════════════════════════════════════ */
+
 int main(void) {
     srand(time(NULL));
 
-    /* "Circular" rings are just arrays + index modulo */
     const char *diffNames[] = {"Easy", "Medium", "Hard"};
     int diffVals[] = {1, 3, 5};
     int diffCount = 3;
@@ -30,11 +136,9 @@ int main(void) {
     int puVals[] = {0, 2, 5, -1};
     int puCount = 4;
 
-    /* "Doubly" queue → fixed array + count */
     struct Question queue[MAX_ROUNDS];
     int qCount = 0;
 
-    /* "Singly" history → fixed array + count */
     struct Score scores[MAX_ROUNDS];
     int sCount = 0;
 
@@ -45,11 +149,9 @@ int main(void) {
     printf("+-----------------------------------------------+\n\n");
 
     for (int round = 0; round < MAX_ROUNDS; round++) {
-        /* Advance rings (O(1), just index math) */
         diffIdx = (diffIdx + 1) % diffCount;
         puIdx   = (puIdx + 1) % puCount;
 
-        /* Generate question */
         int max = 10 * diffVals[diffIdx];
         if (max < 10) max = 10;
         int a = rand() % max + 1;
@@ -60,7 +162,6 @@ int main(void) {
 
         int answer = (op==0)? a+b : (op==1)? a-b : (op==2)? a*b : a/b;
 
-        /* Enqueue (just write to next slot) */
         queue[qCount].a = a;
         queue[qCount].b = b;
         queue[qCount].op = op;
@@ -71,7 +172,6 @@ int main(void) {
         printf("-- Round %d/%d -- [%s] [Power: %s]\n",
                round + 1, MAX_ROUNDS, diffNames[diffIdx], puNames[puIdx]);
 
-        /* Print queue */
         printf("  Queue:");
         for (int i = 0; i <= qCount; i++) {
             const char *ops = "+-*/";
@@ -80,7 +180,6 @@ int main(void) {
         }
         printf("\n");
 
-        /* Handle skip */
         if (puVals[puIdx] == -1) {
             printf("  ** SKIP! Moving on...\n\n");
             scores[sCount].points = 0;
@@ -91,13 +190,11 @@ int main(void) {
             continue;
         }
 
-        /* Ask player */
         const char *ops = "+-*/";
         printf("  What is %d %c %d ? ", a, ops[op], b);
         int ans;
         scanf("%d", &ans);
 
-        /* Score */
         int points = 0;
         int correct = (ans == answer);
         if (correct) {
@@ -136,6 +233,9 @@ int main(void) {
     printf("+-------------------------------------------+\n");
     printf("  Total: %+d  |  Accuracy: %d/%d\n", total, correctCount, sCount);
     printf("\n  Game over! Thanks for playing.\n");
+
+    /* Spin the cube */
+    spinCube();
 
     return 0;
 }   
