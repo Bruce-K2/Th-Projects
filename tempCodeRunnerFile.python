@@ -1,1 +1,53 @@
-print(hello)
+"""A simple terminal interface for Python essentials."""
+
+
+def main():
+    while True:
+        print("\n=== Python Essentials ===")
+        print("1. Calculator")
+        print("2. String tools")
+        print("3. List tools")
+        print("0. Exit")
+        choice = input("Select an option: ").strip()
+
+        if choice == "1":
+            try:
+                a = float(input("First number: "))
+                operator = input("Operator (+, -, *, /): ").strip()
+                b = float(input("Second number: "))
+                operations = {
+                    "+": lambda: a + b,
+                    "-": lambda: a - b,
+                    "*": lambda: a * b,
+                    "/": lambda: a / b,
+                }
+                if operator not in operations:
+                    print("Please choose +, -, *, or /.")
+                else:
+                    print("Result:", operations[operator]())
+            except ValueError:
+                print("Enter valid numbers.")
+            except ZeroDivisionError:
+                print("Cannot divide by zero.")
+
+        elif choice == "2":
+            text = input("Enter text: ")
+            print("Uppercase:", text.upper())
+            print("Length:", len(text))
+            print("Word count:", len(text.split()))
+
+        elif choice == "3":
+            items = [item.strip() for item in input("Enter comma-separated items: ").split(",")]
+            items = [item for item in items if item]
+            print("Items:", items)
+            print("Sorted:", sorted(items))
+
+        elif choice == "0":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Select 0, 1, 2, or 3.")
+
+
+if __name__ == "__main__":
+    main()
