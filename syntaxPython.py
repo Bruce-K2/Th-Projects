@@ -3,8 +3,11 @@ import random
 print("Hello World!", end=" ")
 print("I will print on the same line.")
 
-x = 10
-y = "feet"
+x = 10 #integer
+y = "feet" #string
+r = 3.14 #float
+uu = 45j #complex number
+
 
 print("The type of x is:", type(x))
 print("The type of y is:", type(y))
@@ -43,4 +46,103 @@ someLetter = "def"
 print(type(someNum))
 print(type(someLetter))
 
+
+string_one ='KICK THE '
+string_two = 'BALL'
+string_three = '34 '
+
+combined_string = string_one + " " + string_two  #Concatenation of strings
+print(combined_string)
+
+repeatString = string_three * 3  #Repeating the string
+repeatString2 = string_one * 3  #Repeating the string
+
+
+print(repeatString)
+print(repeatString2)
+'''***IMPORTANT***
+Concatenation of strings is done using the + operator.
+Repeating strings is done using the * operator.
+Concatenation only works with strings, while repeating works with strings and numbers.'''
+
+
+
+birthYear = 1999
+nameofMonth = "January"
+
+yearAndMonth = str(birthYear)+ ' ' + nameofMonth
+print(yearAndMonth)
+
+#Python requires all elements to be strings before it can concatenate them
+vehiclePart = "Engine"
+vehicleNumber = 45
+
+vehicleInfo = vehiclePart
+vehicleInfo += ' ' + str(vehicleNumber)
+
+print(vehicleInfo)
+
+
+name = "William"
+eyeColor = "blue"
+hairTexture = "curly"
+'''This is an example of string interpolation using f-strings in Python. The variables name, eyeColor, and hairTexture 
+are inserted into the string using curly braces {}.'''
+
+
+
+facialFeatures =f"My name is {name}. I have {eyeColor} eyes and {hairTexture} hair."
+
+
+print(facialFeatures)
+
+x = 10 #integer
+y = "feet" #string
+r = 3.14 #float
+uu = 45j #complex number
+
+
+print(f"the values are as follows: {x}, 'LeHuha', {uu}, 'YsfJ',{r}")
+
+age1 = 30
+age2 = 25
+age3 = 35
+
+randomAges =f"The ages of the three individuals are {age1}, {age2}, and {age3}."
+
+print(randomAges)
+
+#string slicing
+myString = "Hello, World!"
+print(myString[0:5])  # Prints "Hello"
+print(myString[7:12])  # Prints "World"
+
+# More slicing examples
+print(myString[:5])  # Prints "Hello"
+print(myString[7:])  # Prints "World!"
+print(myString[-6:-1])  # Prints "World" PS: The end index is exclusive, so it stops before the last character.
+
+# Also 
+print(myString[-1])  # Prints "!" (last character)
+print(myString[-5:-2])  # Prints " Wor" (from index -5 to -2)
+
+"""There's also an optional 'STEP' parameter, which is used to specify the increment between each index in the slice.
+
+Here's the syntax for that:
+
+string[start:stop:step]
+
+"""
+
+print(myString[::4])  # Prints "Hoo!" (every 4th Character)
+print(myString[::2])  # Prints "Hlo ol!" (every 2nd Character)
+print(myString[::1])  # Prints "Hello, World!" (every 1st Character,same as the original string)
+
+print(myString[::3]) # Prints "Hl r!" (3rd Character)
+
+
+#A helpful trick you can do with the step parameter is to reverse a string by setting step to -1, and leaving start and stop blank:
+
+myStr = 'Hello world'
+print(myStr[::-1])  # dlrow olleH
 
