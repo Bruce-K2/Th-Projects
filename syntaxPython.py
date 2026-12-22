@@ -141,8 +141,66 @@ print(myString[::1])  # Prints "Hello, World!" (every 1st Character,same as the 
 print(myString[::3]) # Prints "Hl r!" (3rd Character)
 
 
-#A helpful trick you can do with the step parameter is to reverse a string by setting step to -1, and leaving start and stop blank:
+# A helpful trick you can do with the step parameter is to reverse a string by setting step to -1, 
+# and leaving start and stop blank:
 
 myStr = 'Hello world'
-print(myStr[::-1])  # dlrow olleH
+print(myStr[::-1])  # dlrow 
+
+
+upperCase = myStr.upper() #Converts to UPPERCASE
+print(upperCase)
+
+lowerCase = myStr.lower() #Converts to lowercase
+print(lowerCase)
+
+spacedString = "  Some variable with whitespace and trailing newline   "
+trimmedString = spacedString.strip() # Removes whitespace from the beginning and end of the string
+print(spacedString)
+print(trimmedString)
+
+replaceString = myStr.replace("world","Warden") # Replaces "world" with "Warden"
+print(myStr)
+print(replaceString)
+
+splitString = myStr.split() # Splits the string into a list of words (by default, it splits by whitespace)
+print(splitString)
+
+
+someList = ['I','love','eating','fruits']
+joinedSomeList = ' '.join(someList) # Joins the list into a single string with spaces in between
+print(joinedSomeList)
+
+startsWith = myStr.startswith("Hello") # Checks if it starts with specified string
+print(startsWith)
+
+endsWith = myStr.endswith("world") # Checks if the string ends with the specified string
+print(endsWith)
+
+indexOf = myStr.find('world') # Returns the index of the first occurence of the specified string, or -1 if not found
+print(indexOf)
+
+indexOfNotFound = myStr.find('Python') # Returns -1 if not found
+print(indexOfNotFound)
+
+
+anotherString = "Hello, Future. Ursula sent me from the present."
+
+countOf =anotherString.count('u') # Counts the nummber of times the specified string appears in the string (case-sensitive)
+print(countOf)
+
+capitalizedString = anotherString.capitalize() # Returns a new string with the first character capitalized and the other characters lowercased
+print(capitalizedString)
+
+isUpperCase = anotherString.isupper() # Returns True if the string contains at least one cased character and all cased characters are uppercase. Otherwise, it returns False
+print(isUpperCase)
+
+lowercase_string = 'lock in gng'
+isLowerCase = lowercase_string.islower() # Returns True if the string contains at least one cased character and all cased characters are lowercase. Otherwise, it returns False
+print(isLowerCase)
+
+titledString = lowercase_string.title() # Returns a new string with the first letter of each word capitalized and the remaining letters lowercased
+print(titledString)
+
+
 
