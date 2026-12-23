@@ -86,8 +86,8 @@ print(vehicleInfo)
 name = "William"
 eyeColor = "blue"
 hairTexture = "curly"
-'''This is an example of string interpolation using f-strings in Python. The variables name, eyeColor, and hairTexture 
-are inserted into the string using curly braces {}.'''
+'''This is an example of string interpolation using f-strings in Python. The variables name, eyeColor, 
+and hairTexture are inserted into the string using curly braces {}.'''
 
 
 
@@ -199,7 +199,8 @@ lowercase_string = 'lock in gng'
 isLowerCase = lowercase_string.islower() # Returns True if the string contains at least one cased character and all cased characters are lowercase. Otherwise, it returns False
 print(isLowerCase)
 
-titledString = lowercase_string.title() # Returns a new string with the first letter of each word capitalized and the remaining letters lowercased
+someString = 'huh ha is on the loose'
+titledString = someString.title() # Returns a new string with the first letter of each word capitalized and the remaining letters lowercased
 print(titledString)
 
 
